@@ -2,8 +2,8 @@
 
 int main()
 {
+    std::clock_t start = std::clock();
     int size = 141;
-
     // czesc do liczenia bez obrotow
     boost::multiprecision::uint256_t check;
     int squares = 0;
@@ -38,18 +38,30 @@ int main()
             if ((dane[pivotRow] & (boost::multiprecision::uint256_t(1) << (size - 1 - pos))) != 0) {
                 for (int xOffset = 1; xOffset < size; xOffset++) {
                     for (int yOffset = 1; yOffset < size; yOffset++) {
-                    	if((pivotRow+xOffset+yOffset>=size)||(pos-yOffset<0)||(pos+xOffset>=size)){
-                    		continue;
-                    	}
-                    	if(((dane[pivotRow+yOffset] & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos+xOffset)))) != 0)&&((dane[pivotRow+xOffset] & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos-yOffset))))!=0)&&((dane[pivotRow+xOffset+yOffset] & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos+(xOffset-yOffset)))))!=0)){
-                    		weirdSquares++;
-                    	}
+                        if ((pivotRow + xOffset + yOffset >= size) || (pos - yOffset < 0) || (pos + xOffset >= size)) {
+                            continue;
+                        }
+                        if (((dane[pivotRow + yOffset]
+                              & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos + xOffset))))
+                             != 0)
+                            && ((dane[pivotRow + xOffset]
+                                 & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos - yOffset))))
+                                != 0)
+                            && ((dane[pivotRow + xOffset + yOffset]
+                                 & (boost::multiprecision::uint256_t(1) << (size - 1 - (pos + (xOffset - yOffset)))))
+                                != 0)) {
+                            weirdSquares++;
+                        }
                     }
                 }
             }
         }
     }
     std::cout << weirdSquares << "\n";
-    std::cout<<squares+weirdSquares<<"\n";
+    std::cout << squares + weirdSquares << "\n";
+    std::clock_t end = std::clock();
+    double runtimeSecs = double(end - start) / CLOCKS_PER_SEC;
+
+    std::cout << "runtime: " << runtimeSecs << " s\n";
     return 0;
 }
