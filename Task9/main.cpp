@@ -694,7 +694,7 @@ void fillTricky(int (&endings)[140][140]) {
                 left.count(dane[i - 2][j + 1]) != 0 && endings[i - 1][j] == 1 &&
                 endings[i - 2][j] == 1) {
               if (left.count(dane[i - 1][j + 1]) == 0) {
-                dane[i][j + 1] = '7';
+                dane[i-1][j] = '7';
                 fill();
                 resetEndings(endings);
                 continue;
@@ -724,9 +724,9 @@ void fillTricky(int (&endings)[140][140]) {
             }
             if (left.count(dane[i][j]) != 0 &&
                 down.count(dane[i - 2][j - 1]) != 0 && endings[i][j - 1] == 1 &&
-                endings[i + 1][j - 1] == 1) {
+                endings[i - 1][j - 1] == 1) {
               if (left.count(dane[i - 1][j]) == 0) {
-                dane[i + 1][j - 1] = 'J';
+                dane[i - 1][j - 1] = 'J';
                 fill();
                 resetEndings(endings);
                 continue;
@@ -1716,6 +1716,7 @@ int main() {
     }
     // std::cout<<count-lastCount<<"\n";
   }
+  std::cout << totalEndings << "\n";
   std::cout << count << "\n";
 
   auto endTime = std::chrono::high_resolution_clock::now();
